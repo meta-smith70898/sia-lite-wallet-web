@@ -42,9 +42,9 @@ import { scanTransactions } from '@/sync/scanner';
 import { broadcastTransaction } from '@/api/siacentral';
 
 import SignLedgerTransaction from '@/components/ledger/SignLedgerTransaction';
-import TransactionSummary from '@/components/transaction/TransactionSummary';
-import TransactionOutputs from '@/components/transaction/TransactionOutputs';
-import TransactionTotals from '@/components/transaction/TransactionTotals';
+import TransactionSummary from '@/components/transactions/send/TransactionSummary';
+import TransactionOutputs from '@/components/transactions/send/TransactionOutputs';
+import TransactionTotals from '@/components/transactions/send/TransactionTotals';
 
 export default {
 	components: {
@@ -110,6 +110,11 @@ export default {
 				this.transactionSigned = true;
 			} catch (ex) {
 				console.error('onLedgerSigned', ex);
+				this.pushNotification({
+					severity: 'danger',
+					icon: ['fab', 'usb'],
+					message: ex.message
+				});
 			}
 		},
 		async onVerifyTxn() {
@@ -146,6 +151,10 @@ export default {
 
 				this.status = 'Transaction sent...';
 				this.$emit('done');
+				this.pushNotification({
+					icon: 'wallet',
+					message: 'Transaction broadcast successfully'
+				});
 			} catch (ex) {
 				console.error('onVerifyTxn', ex);
 				this.status = ex.message;

@@ -163,6 +163,10 @@ export default {
 			await this.loadAddresses();
 		} catch (ex) {
 			console.error('TransactionSetupMounted', ex);
+			this.pushNotification({
+				severity: 'danger',
+				message: ex.message
+			});
 		}
 	},
 	methods: {
@@ -255,7 +259,11 @@ export default {
 			try {
 				this.$emit('built', this.buildTransaction());
 			} catch (ex) {
-				console.error(ex);
+				console.error('onSendTxn', ex);
+				this.pushNotification({
+					severity: 'danger',
+					message: ex.message
+				});
 			} finally {
 				this.sending = false;
 			}
@@ -267,7 +275,11 @@ export default {
 				this.$refs.txtCurrency.value = this.formatCurrencyString(this.sendAmount);
 				this.$refs.txtSiacoin.value = siacoins.value;
 			} catch (ex) {
-				console.error(ex);
+				console.error('onFormatValues', ex);
+				this.pushNotification({
+					severity: 'danger',
+					message: ex.message
+				});
 			}
 		},
 		onChangeSiacoin() {
@@ -278,7 +290,11 @@ export default {
 				this.sendAmount = parsed;
 				this.$refs.txtCurrency.value = this.formatCurrencyString(parsed);
 			} catch (ex) {
-				console.error(ex);
+				console.error('onChangeSiacoin', ex);
+				this.pushNotification({
+					severity: 'danger',
+					message: ex.message
+				});
 			}
 		},
 		onChangeCurrency() {
@@ -290,7 +306,11 @@ export default {
 				this.sendAmount = parsed;
 				this.$refs.txtSiacoin.value = siacoins.value;
 			} catch (ex) {
-				console.error(ex);
+				console.error('onChangeCurrency', ex);
+				this.pushNotification({
+					severity: 'danger',
+					message: ex.message
+				});
 			}
 		}
 	},
