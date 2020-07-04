@@ -2,9 +2,9 @@
 	<div class="transaction-outputs">
 		<table>
 			<tr class="header" v-if="inputs && inputs.length !== 0"><td colspan="5">{{ translate('inputs') }}</td></tr>
-			<output-list v-if="inputs && inputs.length !== 0" :outputs="inputs" />
+			<siacoin-output-list v-if="inputs && inputs.length !== 0" :outputs="inputs" />
 			<tr class="header" v-if="outputs && outputs.length !== 0"><td colspan="5">{{ translate('outputs') }}</td></tr>
-			<output-list v-if="outputs && outputs.length !== 0" :outputs="outputs" />
+			<siacoin-output-list v-if="outputs && outputs.length !== 0" :outputs="outputs" />
 		</table>
 	</div>
 </template>
@@ -12,11 +12,11 @@
 <script>
 import { mapState } from 'vuex';
 
-import OutputList from '@/components/transactions/OutputList';
+import SiacoinOutputList from '@/components/transactions/SiacoinOutputList';
 
 export default {
 	components: {
-		OutputList
+		SiacoinOutputList
 	},
 	props: {
 		transaction: Object
